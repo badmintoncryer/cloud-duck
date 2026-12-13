@@ -4,6 +4,8 @@
 
 ### CloudDuck <a name="CloudDuck" id="cloud-duck.CloudDuck"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 The CloudDuck construct.
 
 This construct creates a serverless analysis environment using DuckDB for S3 data

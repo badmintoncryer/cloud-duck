@@ -1,11 +1,17 @@
-import { awscdk } from 'projen';
+import { awscdk, github } from 'projen';
 import { NodePackageManager } from 'projen/lib/javascript';
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'Kazuho CryerShinozuka',
   authorAddress: 'malaysia.cryer@gmail.com',
   cdkVersion: '2.197.0',
   defaultReleaseBranch: 'main',
-  jsiiVersion: '~5.9.0',
+  githubOptions: {
+    pullRequestLintOptions: {
+      trigger: github.PullRequestLintTrigger.PULL_REQUEST,
+    },
+  },
+  workflowNodeVersion: '26',
+  jsiiVersion: '~6.0.0',
   name: 'cloud-duck',
   projenrcTs: true,
   repositoryUrl: 'https://github.com/badmintoncryer/cloud-duck.git',
