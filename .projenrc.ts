@@ -42,9 +42,11 @@ const project = new awscdk.AwsCdkConstructLibrary({
   },
   releaseToNpm: true,
   packageName: 'cloud-duck',
+  npmTrustedPublishing: true,
   publishToPypi: {
     distName: 'cloud-duck',
     module: 'cloud_duck',
+    trustedPublishing: true,
   },
 });
 project.projectBuild.compileTask.prependExec('npm ci && npm run build', {
